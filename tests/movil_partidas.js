@@ -1,0 +1,15 @@
+const {chromium,devices}=require('playwright');const M=require('./mocksb.js');const path=require('path');require('./smoke_data.js');
+(async()=>{const b=await chromium.launch();const c=await b.newContext(devices['iPhone 13']);await M.setup(c);
+await c.addInitScript(()=>localStorage.setItem('mock-sb-session',JSON.stringify({user:{email:'benjamin.abadie.hagemann@gmail.com'}})));
+const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());await p.goto('file://'+path.resolve(__dirname,'../index.html'));await p.waitForTimeout(700);
+await p.evaluate(()=>go('partidas'));await p.waitForTimeout(300);await p.screenshot({path:'m2_list.png'});
+await p.click('#partNew');await p.waitForTimeout(200);
+await p.fill('#ps_monto','45000');await p.selectOption('#ps_cat','Costos de Venta');await p.selectOption('#ps_sub','Pintores');await p.fill('#ps_cli','Pintor Celular');await p.screenshot({path:'m2_sheet.png'});
+await p.click('#psSave');await p.waitForTimeout(900);
+const r=[...M.STORE.partidas.values()].find(x=>x.cli==='Pintor Celular');console.log('nube',r&&[r.monto,r.sub,r.fecha]);
+await p.evaluate(()=>{applyPreset('last');refresh();});await p.waitForTimeout(200);
+await p.click('.pcard:has-text("Pintor Celular")');await p.fill('#ps_monto','50000');await p.click('#psSave');await p.waitForTimeout(900);
+console.log('editado',[...M.STORE.partidas.values()].find(x=>x.cli==='Pintor Celular').monto);
+await p.click('.pcard:has-text("Pintor Celular")');await p.click('#psDel');await p.waitForTimeout(900);
+console.log('borrado',![...M.STORE.partidas.values()].some(x=>x.cli==='Pintor Celular'));
+console.log('overflow',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'ERRS',errs);await b.close();})();

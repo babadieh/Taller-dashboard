@@ -4,7 +4,7 @@
     <nav id="nav"></nav>
     <div class="foot">
       <div class="me"><span class="av" id="meAv">·</span><span id="meEmail"></span><button id="logoutBtn" title="Cerrar sesión" aria-label="Salir"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div>
-      <div class="frow"><button id="cfgBtn" title="Ajustes y respaldo">⚙ Ajustes</button><button id="themeBtn" title="Cambiar tema">◐ Tema</button><span class="ver">v1.2 · <span id="verdate"></span></span></div>
+      <div class="frow"><button id="cfgBtn" title="Ajustes y respaldo">⚙ Ajustes</button><button id="themeBtn" title="Cambiar tema">◐ Tema</button><span class="ver">v1.3 · <span id="verdate"></span></span></div>
     </div>
   </aside>
   <div class="scrim" id="scrim"></div>
@@ -92,6 +92,7 @@
         <div class="sheetbar"><div class="pilltabs" id="partTabs"></div><span class="sp"></span><span class="saved" id="partSaved"></span><button class="btn" id="partCsv">Exportar</button></div>
         <div class="sheetbar"><div class="srchwrap"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" class="srch" id="partSearch" placeholder="Buscar cliente, descripción, patente o N°"></div><button class="btn-dash" id="partNew">+ Nueva partida</button><span class="sp"></span><span class="hint" title="Escribe directo en las celdas: se guarda solo. Flechas ↑↓ entre filas, Tab entre columnas, Enter baja. Montos en positivo: costos y gastos se registran en negativo solos.">ⓘ Cómo usar</span><span class="count" id="partCount"></span></div>
         <div class="sheet tscroll"><table class="grid-t" id="partTable"></table></div>
+        <div class="pcards" id="partCards"></div>
         <div style="text-align:center;padding:10px"><button class="btn" id="partMore" style="display:none"></button></div>
         <div id="partSum" style="display:none"></div>
       </section>
@@ -104,6 +105,16 @@
   <div id="loadList" style="max-height:58vh;overflow:auto"></div>
   <p class="hint" id="loadHint" style="margin:10px 0 0"></p>
 </div></div></div>
+<div class="overlay sheetov" id="partSheet"><div class="modal"><div class="head"><h3 id="psTitle">Nueva partida</h3><button class="x" data-close>×</button></div><div class="body"><div class="psform">
+  <div class="field"><label>Monto ($)</label><input id="ps_monto" inputmode="numeric" placeholder="sin puntos" class="psbig"></div>
+  <div class="row2"><div class="field"><label>Categoría</label><select id="ps_cat"></select></div><div class="field"><label>Subcategoría</label><select id="ps_sub"></select></div></div>
+  <div class="row2"><div class="field"><label>Fecha</label><input id="ps_fecha" type="date"></div><div class="field"><label>N° presupuesto</label><input id="ps_npres" inputmode="numeric"></div></div>
+  <div class="field"><label>Cliente / proveedor</label><input id="ps_cli" autocomplete="off"></div>
+  <div class="row2"><div class="field"><label>Patente</label><input id="ps_pat" style="text-transform:uppercase"></div><div class="field"><label>Cuenta</label><select id="ps_banco"></select></div></div>
+  <div class="field"><label>Descripción</label><input id="ps_desc"></div>
+  <div class="hint">Monto en positivo: costos, gastos y "Otros" se guardan en negativo solos.</div>
+  <div class="psact"><button class="btn-ghost btn-danger" id="psDel">Eliminar</button><span style="flex:1"></span><button class="btn" data-close>Cancelar</button><button class="btn-primary" id="psSave">Guardar</button></div>
+</div></div></div></div>
 <div class="overlay" id="cfgOverlay"><div class="modal" style="max-width:620px"><div class="head"><h3>Ajustes y respaldo</h3><button class="x" data-close>×</button></div><div class="body">
   <div style="font-weight:650;margin-bottom:8px">Datos del taller <span class="hint">(aparecen en el PDF)</span></div>
   <div class="cfg-row"><label>Nombre / razón social</label><input id="c_shop"></div>
