@@ -1,0 +1,153 @@
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand"><img alt="Ghigliotto Desabolladura y Pintura" src="/*LOGO*/"></div>
+    <nav id="nav"></nav>
+    <div class="foot">
+      <div class="me"><span class="av" id="meAv">·</span><span id="meEmail"></span><button id="logoutBtn" title="Cerrar sesión" aria-label="Salir"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div>
+      <div class="frow"><button id="cfgBtn" title="Ajustes y respaldo">⚙ Ajustes</button><button id="themeBtn" title="Cambiar tema">◐ Tema</button><span class="ver">v1.2 · <span id="verdate"></span></span></div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main class="main">
+    <header class="topbar">
+      <button class="hamb" id="hamb">☰</button>
+      <h1 id="pageTitle">Resumen</h1><span class="crumb" id="pageCrumb"></span>
+      <div class="right"><span class="cloudst" id="cloudSt"></span>
+        <div class="per" id="per">
+          <button class="perbtn" id="perBtn"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="perLbl"></span><span class="cmp" id="perCmp"></span><span style="color:var(--ink-faint)">▾</span></button>
+          <div class="perpop" id="perPop">
+            <div class="pre" id="perPre"></div>
+            <div class="cus"><div class="lbl">Años</div><div class="chips" id="perY"></div><div class="lbl">Meses</div><div class="mgrid" id="perM"></div><label class="hint" style="display:flex;align-items:center;gap:6px;margin-top:10px;cursor:pointer;font-weight:500"><input type="checkbox" id="perMulti" style="width:auto;accent-color:var(--accent)"> Selección múltiple (sumar varios años o meses)</label></div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="content">
+      <div class="warn" id="bkWarn"><span>Hace más de 7 días que no descargas un respaldo de tus datos.</span><button class="btn" id="bkNow">Descargar respaldo</button></div>
+
+      <!-- RESUMEN -->
+      <section class="view" id="v-resumen">
+        <div class="grid k4" id="rKpis"></div>
+        <div class="card" style="margin-bottom:14px"><div class="hd"><h3>Ventas y utilidad neta</h3><span class="sub" id="rTrendSub"></span></div><div class="bd"><div class="cbox lg"><canvas id="cTrend"></canvas></div></div></div>
+        <div class="card"><div class="hd"><h3>Estado de resultados</h3><span class="sub" id="rPnlSub"></span><div class="act"><button class="link" data-go="resultados">Ver detalle →</button></div></div><div class="bd flush tscroll"><table class="pnl big" id="rPnl"></table></div></div>
+      </section>
+
+      <!-- VENTAS -->
+      <section class="view" id="v-ventas">
+        <div class="grid k5" id="vKpis"></div>
+        <div class="card mb"><div class="hd"><h3>Ventas vs mismo período del año anterior</h3><span class="sub" id="vCmpSub"></span></div><div class="bd"><div class="cbox"><canvas id="cVcmp"></canvas></div></div></div>
+        <div class="card mb"><div class="hd"><h3>Ventas por categoría</h3><span class="sub" id="vCatSub"></span></div><div class="bd"><div class="cbox" id="catBox"><canvas id="cCatBar"></canvas></div></div></div>
+        <div class="card"><div class="hd"><h3>Ventas por cliente</h3><span class="sub" id="vCliSub"></span><div class="act"><input type="search" class="srch" id="vCliSearch" placeholder="Buscar cliente" style="width:220px"></div></div><div class="bd flush tscroll"><table class="t big" id="vCliTable"></table></div><div style="text-align:center;padding:10px" id="vCliMoreBox"><button class="btn" id="vCliMore"></button></div></div>
+      </section>
+
+      <!-- RESULTADOS -->
+      <section class="view" id="v-resultados">
+        <div class="card" style="margin-bottom:14px"><div class="hd"><h3>Estado de resultados</h3><span class="sub">clic en una sección para ver el detalle</span><div class="act"><div class="seg" id="plYears"></div></div></div><div class="bd flush tscroll" id="plBody"></div></div>
+        <div class="card"><div class="hd"><h3>Estructura de costos y gastos</h3><span class="sub" id="costSub" style="display:none"></span><div class="act"><div class="seg" id="costMode"><button data-m="sub">Por partida</button><button data-m="prov">Por proveedor</button></div><select class="persel" id="costPer"></select></div></div>
+            <div class="costkpis" id="costKpis"></div><div class="bd flush costwrap" id="costTable"></div></div>
+      </section>
+
+      <!-- PRESUPUESTOS -->
+      <section class="view" id="v-pres">
+        <div class="tabsbar"><div class="pilltabs" id="presTabs"><button data-t="ed">Presupuesto</button><button data-t="reg">Registro</button></div><span class="hint" id="edBanner"></span><span style="flex:1"></span><div id="edTop" style="display:flex;gap:8px"><button class="btn" id="btnLoad">📂 Cargar</button><button class="btn" id="btnOrden2">Orden de trabajo</button><button class="btn" id="btnPrint2">Descargar PDF</button><button class="btn-primary" id="btnSave2">Guardar</button></div></div>
+        <div id="presEditor">
+          <div class="card mb"><div class="hd"><h3>Cliente y vehículo</h3><div class="act"><button class="btn" id="btnPaste">✨ Rellenar desde texto</button></div></div>
+            <div class="bd"><div class="vform">
+              <div class="field s1"><label>N° presupuesto</label><input id="f_folio"></div>
+              <div class="field s1"><label>Fecha</label><input id="f_fecha" type="date"></div>
+              <div class="field s4"><label>Cliente</label><input id="f_cliente" placeholder="Nombre del cliente" autocomplete="off"></div>
+              <div class="field s2"><label>Contacto</label><input id="f_contacto" placeholder="Persona de contacto"></div>
+              <div class="field s1"><label>Teléfono</label><input id="f_fono" placeholder="9 ...."></div>
+              <div class="field s3"><label>Mail</label><input id="f_mail" placeholder="correo@ejemplo.cl"></div>
+              <div class="field s1"><label>Marca</label><input id="f_marca" list="dl_marcas" autocomplete="off"></div>
+              <div class="field s1"><label>Modelo</label><input id="f_modelo" list="dl_modelos" autocomplete="off"></div>
+              <div class="field s1"><label>Año</label><input id="f_anio" list="dl_anios" inputmode="numeric" autocomplete="off"></div>
+              <div class="field s1"><label>Patente</label><input id="f_patente" style="text-transform:uppercase"></div>
+              <div class="field s2"><label>Color</label><input id="f_color"></div>
+            </div></div></div>
+          <div class="card mb"><div class="hd"><h3>Partidas del presupuesto</h3><span class="sub">precio total por partida</span></div>
+            <div class="bd"><div id="sections"></div>
+              <div class="addsec"><span class="hint" style="margin-right:4px">Agregar:</span><button data-add="MECÁNICA">+ Mecánica</button><button data-add="FUERA TALLER">+ Fuera taller</button><button data-add="ADICIONALES">+ Adicionales</button><button data-add="">+ Personalizada</button></div></div></div>
+          <div class="card mb"><div class="hd"><h3>Totales y condiciones</h3></div><div class="bd"><div class="totbox">
+            <div class="notes"><label style="display:block;margin-bottom:6px">Condiciones (salen al pie del PDF)</label><textarea id="f_notas"></textarea>
+              <div class="vform" style="grid-template-columns:1fr 2fr;margin-top:14px"><div class="field"><label>Estado</label><select id="f_estado"><option>Pendiente</option><option>En Proceso</option><option>Realizado</option><option>Rechazado</option></select></div><div class="field"><label>Observaciones internas (no salen en el PDF)</label><input id="f_obs"></div></div></div>
+            <div>
+              <div class="trow"><span>Sub-total</span><b id="t_sub">$0</b></div>
+              <div class="trow chkrow"><label><input type="checkbox" id="descChk"> Aplicar descuento</label><input id="f_desc" type="number" value="0" disabled></div>
+              <div class="trow chkrow"><label><input type="checkbox" id="ivaChk"> Mostrar valor del IVA (19%)</label><b id="t_iva">$0</b></div>
+              <div class="trow chkrow"><label><input type="checkbox" id="totalChk" checked> Mostrar total en el PDF</label></div>
+              <div class="grand"><span class="lbl">Total presupuestado</span><span class="val" id="t_total">$0</span></div>
+            </div></div></div></div>
+          <div class="edfoot"><button class="btn-ghost" id="btnNew">+ Nuevo en blanco</button><span style="flex:1"></span><button class="btn" id="btnOrden">Orden de trabajo</button><button class="btn" id="btnPrint">Descargar PDF</button><button class="btn-primary" id="btnSave">Guardar presupuesto</button></div>
+        </div>
+        <div id="presList" style="display:none">
+          <div class="sheetbar"><div class="pilltabs sub" id="presStTabs"></div></div><div class="sheetbar"><div class="srchwrap"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" class="srch" id="presSearch" placeholder="Buscar cliente, teléfono, patente o N°"></div><button class="btn-dash" id="presNew">+ Nuevo presupuesto</button><span class="sp"></span><span class="count" id="presCount"></span></div>
+          <div class="sheet tscroll"><table class="grid-t" id="presTable"></table></div>
+          <div id="presSum" style="display:none"></div>
+        </div>
+      </section>
+
+      <!-- PARTIDAS -->
+      <section class="view" id="v-partidas">
+        <div class="sheetbar"><div class="pilltabs" id="partTabs"></div><span class="sp"></span><span class="saved" id="partSaved"></span><button class="btn" id="partCsv">Exportar</button></div>
+        <div class="sheetbar"><div class="srchwrap"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" class="srch" id="partSearch" placeholder="Buscar cliente, descripción, patente o N°"></div><button class="btn-dash" id="partNew">+ Nueva partida</button><span class="sp"></span><span class="hint" title="Escribe directo en las celdas: se guarda solo. Flechas ↑↓ entre filas, Tab entre columnas, Enter baja. Montos en positivo: costos y gastos se registran en negativo solos.">ⓘ Cómo usar</span><span class="count" id="partCount"></span></div>
+        <div class="sheet tscroll"><table class="grid-t" id="partTable"></table></div>
+        <div style="text-align:center;padding:10px"><button class="btn" id="partMore" style="display:none"></button></div>
+        <div id="partSum" style="display:none"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="overlay" id="loadOverlay"><div class="modal" style="max-width:760px"><div class="head"><h3>Cargar</h3><div class="pilltabs" id="loadTabs" style="margin-left:14px"><button data-t="pres">Presupuestos</button><button data-t="cli">Clientes</button></div><button class="x" data-close>×</button></div><div class="body">
+  <div style="display:flex;gap:8px;margin-bottom:10px"><input type="search" id="loadSearch"><button class="btn" id="btnOldImp" title="Busca en este navegador los presupuestos guardados en tu sistema de presupuestos anterior">Traer del sistema anterior</button></div>
+  <div id="loadList" style="max-height:58vh;overflow:auto"></div>
+  <p class="hint" id="loadHint" style="margin:10px 0 0"></p>
+</div></div></div>
+<div class="overlay" id="cfgOverlay"><div class="modal" style="max-width:620px"><div class="head"><h3>Ajustes y respaldo</h3><button class="x" data-close>×</button></div><div class="body">
+  <div style="font-weight:650;margin-bottom:8px">Datos del taller <span class="hint">(aparecen en el PDF)</span></div>
+  <div class="cfg-row"><label>Nombre / razón social</label><input id="c_shop"></div>
+  <div class="cfg-row"><label>Dirección</label><input id="c_addr"></div>
+  <div class="cfg-row"><label>Teléfono 1</label><input id="c_phone1"></div>
+  <div class="cfg-row"><label>Teléfono 2</label><input id="c_phone2"></div>
+  <div class="cfg-row"><label>Próximo N° de presupuesto</label><input id="c_nextfolio" type="number" min="1" style="width:120px;text-align:right"></div>
+  <div style="text-align:right;margin:8px 0 16px"><button class="btn-primary" id="btnSaveConfig">Guardar ajustes</button></div>
+  <div style="border-top:1px solid var(--line);padding-top:14px;font-weight:650;margin-bottom:6px">Respaldo de datos</div>
+  <p class="hint" style="margin:0 0 10px;font-size:12.5px">Todo se guarda en la nube y lo ven todos los usuarios. El respaldo descarga una copia completa a este equipo. También puedes importar el respaldo de tu sistema de presupuestos anterior.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-primary" id="btnExport">Descargar respaldo</button><button class="btn" id="btnImport">Importar respaldo</button><input type="file" id="importFile" accept="application/json,.json" style="display:none"></div>
+  <div id="storeStatus" class="hint" style="margin-top:10px;line-height:1.7"></div>
+</div></div></div>
+<div class="overlay" id="pasteOverlay"><div class="modal" style="max-width:560px"><div class="head"><h3>Rellenar desde texto</h3><button class="x" data-close>×</button></div><div class="body">
+  <p class="hint" style="margin:0 0 10px;font-size:12.5px;color:var(--ink-dim)">Pega los datos y el presupuesto se arma solo. Cada partida en MAYÚSCULAS con su valor y, debajo, las piezas o trabajos.</p>
+  <textarea id="pasteText" style="min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55" placeholder="Nombre: María Portillo
+Teléfono: 932355280
+Marca: Volvo
+Modelo: EX30
+Año: 2026
+Patente: VDVX-82
+Color: Negro
+
+DESABOLLAR: $496.000
+Puerta delantera derecha
+
+PINTURA PARTES AFECTADAS POLIURETANO GLASURIT HORNO: $244.000
+
+Total: $740.000"></textarea>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn-ghost" data-close>Cancelar</button><button class="btn-primary" id="btnParse">Generar presupuesto</button></div></div></div></div>
+<datalist id="dl_marcas"></datalist><datalist id="dl_modelos"></datalist><datalist id="dl_anios"></datalist><datalist id="dl_clientes"></datalist><datalist id="dl_npres"></datalist>
+<div class="toast" id="toast"></div>
+<div id="print-area"></div>
+
+<div class="lgwrap" id="login"><form class="lgbox" id="lgForm" autocomplete="on">
+  <img alt="Ghigliotto" src="/*LOGO*/">
+  <div class="lgt">Sistema de gestión</div>
+  <label>Correo</label><input id="lgEmail" type="email" autocomplete="username" inputmode="email">
+  <label>Contraseña</label><input id="lgPass" type="password" autocomplete="current-password">
+  <button class="btn-primary" id="lgBtn" type="submit">Entrar</button>
+  <div class="lgerr" id="lgErr"></div>
+</form></div>
+<div class="lgwrap" id="emptyCloud"><div class="lgbox" style="max-width:460px">
+  <div class="lgt">La nube está vacía</div>
+  <p class="hint" style="font-size:13px;line-height:1.6">Todavía no se han subido los datos. En el computador donde usabas el sistema, abre el archivo <b>migrar_a_la_nube.html</b> con Chrome, entra con tu usuario y presiona "Subir a la nube". Luego recarga esta página.</p>
+  <button class="btn-primary" id="emptyReload" type="button">Recargar</button>
+</div></div>

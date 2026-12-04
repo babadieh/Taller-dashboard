@@ -1,0 +1,5 @@
+tests/node_modules/
+tests/shot_*.png
+*.xlsx
+respaldo-*.json
+migrar_a_la_nube.html
